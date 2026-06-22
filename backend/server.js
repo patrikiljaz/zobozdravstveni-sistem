@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const pool = require('./db');
+const terminiRoutes = require('./routes/termini');
 
 const app = express();
 app.use(cors());
@@ -27,3 +28,5 @@ app.listen(PORT, () => {
 
 const authRoutes = require('./routes/auth');
 app.use('/api/auth', authRoutes);
+
+app.use('/api/termini', terminiRoutes);
